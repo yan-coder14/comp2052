@@ -1,0 +1,96 @@
+{% extends "layout.html" %} 
+
+{% block title %}Tablero Principal{% endblock %} 
+
+{% block content %}
+<div class="container-fluid p-0">
+
+  <div class="row align-items-center mb-4">
+    <div class="col-md-7">
+      <h2 class="fw-bold m-0">Consola de Administración</h2>
+      <p class="text-muted small m-0">Bienvenido, <span class="text-white fw-semibold">{{ current_user.username }}</span>. Gestión y supervisión de la oferta académica activa.</p>
+    </div>
+    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+      {% if current_user.role.name != 'Student' %}
+      <a class="btn btn-primary btn-lg px-4" href="{{ url_for('main.nuevo_curso') }}">
+        <i class="bi bi-folder-plus me-2"></i> Gestionar Programas
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-transparent border-bottom border-secondary py-3">
+      <h5 class="m-0 fw-bold text-uppercase font-monospace small tracking-wider text-muted">Módulos Universitarios Activos</h5>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle m-0">
+        <thead>
+          <tr>
+            <th class="ps-4" style="width: 25%;">Curso</th>
+            <th style="width: 40%;">Descripción Curricular</th>
+            <th style="width: 20%;">Catedrático / Instructor</th>
+            <th class="text-center" style="width: 15%;">Permisos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if courses or cursos %}
+            {% for curso in cursos %}
+            <tr>
+              <td class="ps-4 fw-bold text-white">
+                <i class="bi bi-journal-bookmark-fill text-primary me-2"></i>{{ curso.titulo }}
+              </td>
+              
+              <td class="text-secondary small">
+                {{ curso.descripcion }}
+              </td>
+              
+              <td>
+                <span class="badge bg-dark text-secondary px-2 py-2 border border-secondary">
+                  <i class="bi bi-person-badge-fill me-1 text-primary"></i>{{ curso.profesor.username }}
+                </span>
+              </td>
+              
+              <td class="text-center">
+                {% if current_user.role.name == 'Admin' or curso.profesor_id == current_user.id %}
+                <div class="d-flex justify-content-center gap-2">
+                  <a class="btn btn-sm btn-outline-info" href="{{ url_for('main.editar_curso', id=curso.id) }}" title="Modificar curso">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                  <form method="POST" action="{{ url_for('main.eliminar_curso', id=curso.id) }}" style="display: inline" onsubmit="return confirm('¿Confirma que desea remover este programa del catálogo oficial?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Remover curso">
+                      <i class="bi bi-trash3-fill"></i>
+                    </button>
+                  </form>
+                </div>
+                {% else %}
+                <span class="text-muted small fst-italic" title="Acceso Restringido">
+                  <i class="bi bi-shield-lock-fill text-warning"></i> Bloqueado
+                </span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="4" class="text-center py-5 text-muted">
+                <i class="bi bi-grid-3x3-gap display-4 d-block mb-3 text-secondary"></i>
+                No hay registros disponibles para mostrar en este momento.
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% if current_user.role.name == 'Student' %}
+  <div class="alert bg-dark border border-secondary text-center mt-4 p-3 rounded shadow-sm">
+    <p class="m-0 text-muted small fst-italic">
+      <i class="bi bi-info-circle-fill text-info me-2"></i> Su cuenta de Estudiante no posee facultades administrativas para alterar, añadir o purgar asignaturas del sistema.
+    </p>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

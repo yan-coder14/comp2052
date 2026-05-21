@@ -1,0 +1,17 @@
+# ---------------------------------------------------------
+# DEPENDENCIAS NATIVAS DEL MOTOR DE APLICACIÓN (FLASK CORE)
+# ---------------------------------------------------------
+Flask==3.0.2
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+
+# ---------------------------------------------------------
+# CAPA DE PERSISTENCIA RELACIONAL Y CONECTORES (DATABASE)
+# ---------------------------------------------------------
+Flask-SQLAlchemy==3.1.1
+PyMySQL==1.1.0
+
+# ---------------------------------------------------------
+# COMPONENTES PERIMETRALES DE SEGURIDAD Y VALIDACIÓN
+# ---------------------------------------------------------
+email-validator==2.1.1

@@ -1,0 +1,334 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "width": 2000,
+    "height": 2000,
+    "scrollTop": 0,
+    "scrollLeft": 0,
+    "zoomLevel": 1,
+    "show": 431,
+    "database": 4,
+    "databaseName": "gestion_cursos",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "relationshipOptimization": false,
+    "columnOrder": [1, 2, 4, 8, 16, 32, 64],
+    "maxWidthComment": -1,
+    "ignoreSaveSettings": 0
+  },
+  "doc": {
+    "tableIds": [
+      "zmFwCY31nrOT-4s5Fz5qW",
+      "U7mgsRsN9yRdcRd73kDPQ",
+      "r3EVQIycvubyDBGRqs2Am"
+    ],
+    "relationshipIds": [
+      "hNAffcQFJJ5fDu_fzKW09",
+      "rel_user_curso_yaniel"
+    ],
+    "indexIds": [],
+    "memoIds": []
+  },
+  "collections": {
+    "tableEntities": {
+      "zmFwCY31nrOT-4s5Fz5qW": {
+        "id": "zmFwCY31nrOT-4s5Fz5qW",
+        "name": "role",
+        "comment": "",
+        "columnIds": ["ilTPP7YIaHLBao_dphKx7", "L4tBXFO3Fj5mtLAAGFPIf"],
+        "seqColumnIds": ["ilTPP7YIaHLBao_dphKx7", "L4tBXFO3Fj5mtLAAGFPIf"],
+        "ui": {
+          "x": 50,
+          "y": 50,
+          "zIndex": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": ""
+        },
+        "meta": { "updateAt": 1747112688816, "createAt": 1747112688816 }
+      },
+      "U7mgsRsN9yRdcRd73kDPQ": {
+        "id": "U7mgsRsN9yRdcRd73kDPQ",
+        "name": "user",
+        "comment": "",
+        "columnIds": [
+          "Fz6FShFJA5aZU4BsYKFu1",
+          "zJf0Bd_zqaLxz3z2M0Ynt",
+          "zN7wMSJeSkpQU-2PU55p5",
+          "ZkzusH62LS5fFFeQcwXVD",
+          "-87ycvfIxI2mEv-HAb6Wb"
+        ],
+        "seqColumnIds": [
+          "Fz6FShFJA5aZU4BsYKFu1",
+          "zJf0Bd_zqaLxz3z2M0Ynt",
+          "zN7wMSJeSkpQU-2PU55p5",
+          "ZkzusH62LS5fFFeQcwXVD",
+          "-87ycvfIxI2mEv-HAb6Wb"
+        ],
+        "ui": {
+          "x": 450,
+          "y": 50,
+          "zIndex": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": ""
+        },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "r3EVQIycvubyDBGRqs2Am": {
+        "id": "r3EVQIycvubyDBGRqs2Am",
+        "name": "curso",
+        "comment": "",
+        "columnIds": [
+          "col_curso_id",
+          "col_curso_titulo",
+          "col_curso_descripcion",
+          "col_curso_creditos",
+          "col_curso_modalidad",
+          "col_curso_cupo",
+          "col_curso_fecha",
+          "col_curso_profesor_id"
+        ],
+        "seqColumnIds": [
+          "col_curso_id",
+          "col_curso_titulo",
+          "col_curso_descripcion",
+          "col_curso_creditos",
+          "col_curso_modalidad",
+          "col_curso_cupo",
+          "col_curso_fecha",
+          "col_curso_profesor_id"
+        ],
+        "ui": {
+          "x": 850,
+          "y": 50,
+          "zIndex": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": ""
+        },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      }
+    },
+    "tableColumnEntities": {
+      "ilTPP7YIaHLBao_dphKx7": {
+        "id": "ilTPP7YIaHLBao_dphKx7",
+        "tableId": "zmFwCY31nrOT-4s5Fz5qW",
+        "name": "id",
+        "comment": "",
+        "dataType": "INT",
+        "default": "",
+        "options": 3,
+        "ui": { "keys": 1, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688816, "createAt": 1747112688816 }
+      },
+      "L4tBXFO3Fj5mtLAAGFPIf": {
+        "id": "L4tBXFO3Fj5mtLAAGFPIf",
+        "tableId": "zmFwCY31nrOT-4s5Fz5qW",
+        "name": "name",
+        "comment": "",
+        "dataType": "VARCHAR(64)",
+        "default": "",
+        "options": 4,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 83, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "Fz6FShFJA5aZU4BsYKFu1": {
+        "id": "Fz6FShFJA5aZU4BsYKFu1",
+        "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+        "name": "id",
+        "comment": "",
+        "dataType": "INT",
+        "default": "",
+        "options": 3,
+        "ui": { "keys": 1, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "zJf0Bd_zqaLxz3z2M0Ynt": {
+        "id": "zJf0Bd_zqaLxz3z2M0Ynt",
+        "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+        "name": "username",
+        "comment": "",
+        "dataType": "VARCHAR(64)",
+        "default": "",
+        "options": 4,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 83, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "zN7wMSJeSkpQU-2PU55p5": {
+        "id": "zN7wMSJeSkpQU-2PU55p5",
+        "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+        "name": "email",
+        "comment": "",
+        "dataType": "VARCHAR(120)",
+        "default": "",
+        "options": 4,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 88, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "ZkzusH62LS5fFFeQcwXVD": {
+        "id": "ZkzusH62LS5fFFeQcwXVD",
+        "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+        "name": "password_hash",
+        "comment": "",
+        "dataType": "VARCHAR(256)",
+        "default": "",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 90, "widthComment": 60, "widthDataType": 90, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "-87ycvfIxI2mEv-HAb6Wb": {
+        "id": "-87ycvfIxI2mEv-HAb6Wb",
+        "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+        "name": "role_id",
+        "comment": "",
+        "dataType": "INT",
+        "default": "",
+        "options": 0,
+        "ui": { "keys": 2, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_id": {
+        "id": "col_curso_id",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "id",
+        "comment": "",
+        "dataType": "INT",
+        "default": "",
+        "options": 3,
+        "ui": { "keys": 1, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_titulo": {
+        "id": "col_curso_titulo",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "titulo",
+        "comment": "",
+        "dataType": "VARCHAR(100)",
+        "default": "",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 83, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_descripcion": {
+        "id": "col_curso_descripcion",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "descripcion",
+        "comment": "",
+        "dataType": "TEXT",
+        "default": "",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_creditos": {
+        "id": "col_curso_creditos",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "creditos",
+        "comment": "",
+        "dataType": "INT",
+        "default": "3",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_modalidad": {
+        "id": "col_curso_modalidad",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "modalidad",
+        "comment": "",
+        "dataType": "VARCHAR(50)",
+        "default": "'En Línea'",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 83, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_cupo": {
+        "id": "col_curso_cupo",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "cupo_maximo",
+        "comment": "",
+        "dataType": "INT",
+        "default": "30",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_fecha": {
+        "id": "col_curso_fecha",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "fecha_creacion",
+        "comment": "",
+        "dataType": "DATETIME",
+        "default": "CURRENT_TIMESTAMP",
+        "options": 0,
+        "ui": { "keys": 0, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "col_curso_profesor_id": {
+        "id": "col_curso_profesor_id",
+        "tableId": "r3EVQIycvubyDBGRqs2Am",
+        "name": "profesor_id",
+        "comment": "",
+        "dataType": "INT",
+        "default": "",
+        "options": 0,
+        "ui": { "keys": 2, "widthName": 60, "widthComment": 60, "widthDataType": 60, "widthDefault": 60 },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      }
+    },
+    "relationshipEntities": {
+      "hNAffcQFJJ5fDu_fzKW09": {
+        "id": "hNAffcQFJJ5fDu_fzKW09",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 1,
+        "start": {
+          "tableId": "zmFwCY31nrOT-4s5Fz5qW",
+          "columnIds": ["ilTPP7YIaHLBao_dphKx7"],
+          "x": 250,
+          "y": 102,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+          "columnIds": ["-87ycvfIxI2mEv-HAb6Wb"],
+          "x": 450,
+          "y": 138,
+          "direction": 1
+        },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      },
+      "rel_user_curso_yaniel": {
+        "id": "rel_user_curso_yaniel",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 1,
+        "start": {
+          "tableId": "U7mgsRsN9yRdcRd73kDPQ",
+          "columnIds": ["Fz6FShFJA5aZU4BsYKFu1"],
+          "x": 650,
+          "y": 102,
+          "direction": 2
+        },
+        "end": {
+          "tableId": "r3EVQIycvubyDBGRqs2Am",
+          "columnIds": ["col_curso_profesor_id"],
+          "x": 850,
+          "y": 138,
+          "direction": 1
+        },
+        "meta": { "updateAt": 1747112688817, "createAt": 1747112688817 }
+      }
+    },
+    "indexEntities": {},
+    "indexColumnEntities": {},
+    "memoEntities": {}
+  },
+  "lww": {}
+}

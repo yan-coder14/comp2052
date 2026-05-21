@@ -1,0 +1,39 @@
+{% extends "layout.html" %} 
+
+{% block title %}
+    {{ editar and "Modificar Programa Académico" or "Registrar Nuevo Curso" }}
+{% endblock %} 
+
+{% block content %}
+<div class="card p-5 shadow-sm border-0">
+  <div class="mb-4 border-bottom pb-3">
+    <h2 class="fw-bold m-0">
+      {{ editar and "Actualizar Datos del Curso" or "Apertura de Nuevo Curso" }}
+    </h2>
+    <p class="text-muted small mt-2">Complete el expediente del curso para actualizar el catálogo de la plataforma.</p>
+  </div>
+
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="mb-4">
+      {{ form.titulo.label(class="form-label text-uppercase font-monospace small fw-bold") }} 
+      {{ form.titulo(class="form-control form-control-lg", placeholder="Ej. Introducción a Base de Datos Avanzadas") }}
+    </div>
+
+    <div class="mb-4">
+      {{ form.descripcion.label(class="form-label text-uppercase font-monospace small fw-bold") }} 
+      {{ form.descripcion(class="form-control form-control-lg", rows="4", placeholder="Describa el alcance, objetivos y prerrequisitos del curso...") }}
+    </div>
+
+    <div class="d-flex gap-3 pt-2">
+      <div class="flex-grow-1">
+        {{ form.submit(class="btn btn-primary btn-lg w-100") }}
+      </div>
+      <div>
+        <a href="{{ url_for('main.nuevo_curso') }}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

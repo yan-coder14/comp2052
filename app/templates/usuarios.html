@@ -1,0 +1,69 @@
+{% extends "layout.html" %} 
+
+{% block title %}Directorio de Usuarios Autorizados{% endblock %} 
+
+{% block content %}
+<div class="container-fluid p-0">
+  
+  <div class="mb-4">
+    <h2 class="fw-bold m-0">Control de Accesos y Credenciales</h2>
+    <p class="text-muted small m-0">Panel de auditoría exclusivo para administradores. Monitoreo de cuentas activas en la plataforma.</p>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-transparent border-bottom border-secondary py-3">
+      <h5 class="m-0 fw-bold text-uppercase font-monospace small tracking-wider text-muted">Usuarios Registrados en el Sistema</h5>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle m-0">
+        <thead>
+          <tr>
+            <th class="ps-4 text-uppercase font-monospace small" style="width: 35%;">Identificador de Cuenta (Username)</th>
+            <th class="text-uppercase font-monospace small" style="width: 40%;">Correo Institucional</th>
+            <th class="text-center text-uppercase font-monospace small" style="width: 25%;">Rol de Seguridad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if usuarios %}
+            {% for usuario in usuarios %}
+              <tr>
+                <td class="ps-4 fw-bold text-white">
+                  <i class="bi bi-person-circle text-primary me-2"></i>{{ usuario.username }}
+                </td>
+                
+                <td class="text-secondary small">
+                  <i class="bi bi-envelope-fill me-2 text-muted"></i>{{ usuario.email }}
+                </td>
+                
+                <td class="text-center">
+                  {% if usuario.role.name == 'Admin' %}
+                    <span class="badge bg-dark text-danger px-3 py-2 border border-danger text-uppercase font-monospace small">
+                      <i class="bi bi-shield-fill-check me-1"></i>{{ usuario.role.name }}
+                    </span>
+                  {% elif usuario.role.name == 'Professor' or usuario.role.name == 'Profesor' %}
+                    <span class="badge bg-dark text-info px-3 py-2 border border-info text-uppercase font-monospace small">
+                      <i class="bi bi-mortarboard-fill me-1"></i>{{ usuario.role.name }}
+                    </span>
+                  {% else %}
+                    <span class="badge bg-dark text-secondary px-3 py-2 border border-secondary text-uppercase font-monospace small">
+                      <i class="bi bi-person-fill me-1"></i>{{ usuario.role.name }}
+                    </span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="3" class="text-center py-5 text-muted">
+                <i class="bi bi-people display-4 d-block mb-3 text-secondary"></i>
+                No se encontraron cuentas registradas en la base de datos.
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

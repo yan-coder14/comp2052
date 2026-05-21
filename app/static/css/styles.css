@@ -1,0 +1,65 @@
+/* Paleta de colores personalizada: Estilo Moderno / Dark Tech */
+:root {
+  --bg-principal: #121214;       /* Fondo oscuro profundo */
+  --bg-tarjetas: #1a1a1e;        /* Gris oscuro para contenedores y tarjetas */
+  --texto-principal: #ffffff;    /* Texto blanco */
+  --texto-secundario: #a8a8b3;   /* Texto gris claro para descripciones */
+  --color-acento: #00d2df;       /* Azul cian brillante para botones y enlaces */
+  --color-acento-hover: #00b4c0; /* Cian más oscuro al pasar el mouse */
+  --borde-suave: #29292e;        /* Bordes sutiles para separar secciones */
+}
+
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Si el proyecto usa contenedores, tarjetas o tablas, estos estilos los adaptarán automáticamente */
+.card, .container-fluid, .main-content {
+  background-color: var(--bg-tarjetas);
+  border: 1px solid var(--borde-suave);
+  border-radius: 8px;
+  color: var(--texto-principal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+p, span, label {
+  color: var(--texto-secundario);
+}
+
+/* Estilo para los botones principales */
+.btn-primary, .btn-custom {
+  background-color: var(--color-acento) !important;
+  border-color: var(--color-acento) !important;
+  color: #0a0a0c !important; /* Texto oscuro para que contraste bien con el cian */
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover, .btn-custom:hover {
+  background-color: var(--color-acento-hover) !important;
+  border-color: var(--color-acento-hover) !important;
+}
+
+/* Estilo para tablas si el proyecto las usa en el dashboard */
+.table {
+  color: var(--texto-principal) !important;
+  background-color: var(--bg-tarjetas) !important;
+}
+
+.table th {
+  color: var(--color-acento) !important;
+  border-bottom: 2px solid var(--borde-suave) !important;
+}
+
+.table td {
+  border-top: 1px solid var(--borde-suave) !important;
+}

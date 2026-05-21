@@ -1,0 +1,42 @@
+{% extends "layout.html" %} 
+
+{% block title %}Inicio - Sistema Universitario{% endblock %} 
+
+{% block content %}
+<div class="container py-5">
+  <div class="row align-items-center justify-content-center min-vh-50 text-center">
+    <div class="col-lg-8">
+      
+      <div class="mb-4">
+        <i class="bi bi-mortarboard-fill text-primary" style="font-size: 4.5rem;"></i>
+      </div>
+
+      <h1 class="display-4 fw-extrabold text-white mb-3 tracking-tight">
+        Portal de Gestión de Cursos en Línea
+      </h1>
+      
+      <p class="fs-5 text-secondary mb-5 mx-auto" style="max-width: 600px;">
+        Bienvenido a la plataforma oficial de administración curricular de la UIPR. Acceda a su expediente académico, configure programas e interactúe con el catálogo técnico de forma centralizada.
+      </p>
+
+      <div class="d-flex justify-content-center gap-3">
+        {% if current_user.id %}
+          <div class="card bg-dark border border-secondary p-4 rounded shadow-sm w-100">
+            <p class="lead text-muted m-0 small">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>Sesión activa correctamente. Seleccione la opción de <strong>Tablero</strong> en el menú superior para auditar los datos disponibles.
+            </p>
+          </div>
+        {% else %}
+          <a href="{{ url_for('auth.gestionar_ingreso') }}" class="btn btn-primary btn-lg px-4 fw-bold shadow-sm">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+          </a>
+          <a href="{{ url_for('auth.registrar_nuevo_usuario') }}" class="btn btn-outline-secondary btn-lg px-4">
+            <i class="bi bi-person-plus me-2"></i>Registrar Cuenta
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
